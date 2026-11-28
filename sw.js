@@ -1,9 +1,9 @@
-const CACHE_NAME = "aespa-map-v6";
+const CACHE_NAME = "aespa-map-v7";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=6",
-  "./app.js?v=6",
+  "./styles.css?v=7",
+  "./app.js?v=7",
   "./manifest.webmanifest",
   "./assets/icon.svg"
 ];
