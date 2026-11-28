@@ -1202,7 +1202,7 @@ textarea {
     height: 100dvh;
   }
 
-  /* Floating Top Filter Bar on Mobile Safari */
+  /* Floating Top Filter Bar on Mobile Safari — crisp transparent background (no foggy wash) */
   .mobile-top-bar {
     display: flex;
     flex-direction: column;
@@ -1212,8 +1212,8 @@ textarea {
     left: 0;
     right: 0;
     z-index: 650;
-    padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px;
-    background: linear-gradient(180deg, rgba(245, 247, 251, 0.96) 72%, rgba(245, 247, 251, 0));
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 6px;
+    background: transparent;
     pointer-events: none;
   }
 
@@ -1308,12 +1308,12 @@ textarea {
 
   .h-scroll-bar .member-pill,
   .h-scroll-bar .cat-chip {
-    box-shadow: 0 2px 8px rgba(18, 21, 33, 0.08);
+    box-shadow: 0 2px 10px rgba(18, 21, 33, 0.14);
   }
 
   .map-floating-controls {
     top: auto;
-    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
     right: 10px;
   }
 
@@ -1327,12 +1327,21 @@ textarea {
     border-right: none;
     border-radius: 20px 20px 0 0;
     box-shadow: var(--shadow-sheet);
-    transform: translateY(calc(76dvh - 60px - env(safe-area-inset-bottom, 0px)));
+    transform: translateY(calc(100% - 58px - env(safe-area-inset-bottom, 0px)));
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform;
     z-index: 620;
     padding-bottom: env(safe-area-inset-bottom, 0px);
     touch-action: none;
+  }
+
+  .sidebar-panel:not(.sheet-open):not(.is-dragging) > :not(.sheet-drag-handle) {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sidebar-panel:not(.sheet-open):not(.is-dragging) .sheet-drag-handle {
+    border-bottom-color: transparent;
   }
 
   .sidebar-panel.sheet-open {

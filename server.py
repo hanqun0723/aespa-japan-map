@@ -265,6 +265,7 @@ def main():
         places = json.loads(DATA_FILE.read_text(encoding="utf-8"))
         write_kml(places, ROOT_DIR / "data" / "aespa-japan.kml")
 
+    ThreadingHTTPServer.allow_reuse_address = True
     server = ThreadingHTTPServer((args.bind, args.port), AppHandler)
     print(f"Serving aespa Japan Map at http://127.0.0.1:{args.port}/ (bound to {args.bind}:{args.port})")
     try:

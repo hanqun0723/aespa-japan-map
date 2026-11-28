@@ -12,8 +12,8 @@
   const DEFAULT_GH_REPO = "hanqun0723/aespa-japan-map";
 
   const REGIONS = [
-    { id: "東京・關東", label: "東京・關東" },
     { id: "ALL", label: "全日本" },
+    { id: "東京・關東", label: "東京・關東" },
     { id: "大阪・京都", label: "大阪・京都" },
     { id: "沖繩", label: "沖繩" },
     { id: "福岡", label: "福岡" },
