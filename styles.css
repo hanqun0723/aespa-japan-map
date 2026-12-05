@@ -2141,6 +2141,63 @@ textarea {
   line-height: 1;
 }
 
+/* Inline clickable worldview terms inside story prose */
+.inline-term {
+  appearance: none;
+  display: inline;
+  font: inherit;
+  font-weight: 600;
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.07);
+  border: none;
+  border-bottom: 1.5px dashed rgba(37, 99, 235, 0.55);
+  border-radius: 4px 4px 1px 1px;
+  padding: 0 3px;
+  margin: 0 1px;
+  cursor: pointer;
+  line-height: inherit;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  -webkit-tap-highlight-color: rgba(37, 99, 235, 0.18);
+}
+
+.inline-term:hover,
+.inline-term:active {
+  background: rgba(37, 99, 235, 0.16);
+  color: #1e40af;
+  border-bottom-color: #1d4ed8;
+}
+
+.story-inline-tip {
+  margin-top: 10px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(37, 99, 235, 0.06);
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  font-size: 0.78rem;
+  color: #1e40af;
+  line-height: 1.45;
+}
+
+.term-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.term-back-btn:hover {
+  background: #e2e8f0;
+  color: var(--ink-primary);
+}
+
 /* Hub View */
 .hub-hero {
   background: linear-gradient(135deg, #121521, #1e1b4b);

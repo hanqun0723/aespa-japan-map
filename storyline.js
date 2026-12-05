@@ -10,7 +10,70 @@
     glossaryCat: "ALL",
     search: "",
     readSet: new Set(JSON.parse(localStorage.getItem(READ_KEY) || "[]")),
+    termHistory: [],
+    activeTerm: null,
   };
+
+  // Ordered longest-first aliases for inline term auto-linking inside story prose.
+  // Each rule maps matched text -> exact glossary `term` key in storyline.json.
+  const INLINE_TERM_RULES = [
+    { re: "Hallucination Quest", term: "Hallucination Quest（幻覺任務）", word: true },
+    { re: "幻覺任務", term: "Hallucination Quest（幻覺任務）" },
+    { re: "Port of Self", term: "P.O.S（傳送門／Port of Self）", word: true },
+    { re: "P\\.O\\.S", term: "P.O.S（傳送門／Port of Self）" },
+    { re: "傳送門", term: "P.O.S（傳送門／Port of Self）" },
+    { re: "Black Mamba", term: "Black Mamba（黑曼巴）", word: true },
+    { re: "黑曼巴", term: "Black Mamba（黑曼巴）" },
+    { re: "SYNK DIVE", term: "SYNK DIVE（深度同步潛入）", word: true },
+    { re: "深度同步潛入", term: "SYNK DIVE（深度同步潛入）" },
+    { re: "SYNK OUT", term: "SYNK OUT（連線中斷）", word: true },
+    { re: "連線中斷", term: "SYNK OUT（連線中斷）" },
+    { re: "SYNK", term: "SYNK（同步連線）", word: true },
+    { re: "Superbeing", term: "Superbeing（超能存在）", word: true },
+    { re: "超能存在", term: "Superbeing（超能存在）" },
+    { re: "KWANGYA", term: "KWANGYA（曠野）", word: true },
+    { re: "曠野", term: "KWANGYA（曠野）" },
+    { re: "KOSMOS", term: "KOSMOS（宇宙秩序）", word: true },
+    { re: "宇宙秩序", term: "KOSMOS（宇宙秩序）" },
+    { re: "REKALL", term: "REKALL（召喚時刻）", word: true },
+    { re: "召喚時刻", term: "REKALL（召喚時刻）" },
+    { re: "FLAT", term: "FLAT（平面次元）", word: true },
+    { re: "平面次元", term: "FLAT（平面次元）" },
+    { re: "ETHER", term: "ETHER（乙太／潛意識世界）", word: true },
+    { re: "乙太之境", term: "ETHER（乙太／潛意識世界）" },
+    { re: "乙太", term: "ETHER（乙太／潛意識世界）" },
+    { re: "nævis", term: "nævis（那維斯）", word: true },
+    { re: "na維斯", term: "nævis（那維斯）" },
+    { re: "那維斯", term: "nævis（那維斯）" },
+    { re: "æ-(?:Karina|Giselle|Winter|Ningning|aespa)", term: "æ（ae / 虛擬分身）", word: true },
+    { re: "虛擬分身", term: "æ（ae / 虛擬分身）" },
+    { re: "(?<![A-Za-z])æ(?![A-Za-z])", term: "æ（ae / 虛擬分身）" },
+  ];
+
+  const COMBINED_TERM_RE = new RegExp(
+    INLINE_TERM_RULES.map((r) => (r.word ? `\\b(?:${r.re})\\b` : `(?:${r.re})`)).join("|"),
+    "gi"
+  );
+
+  function resolveRuleForMatch(matched) {
+    const low = matched.toLowerCase();
+    for (const r of INLINE_TERM_RULES) {
+      const testRe = new RegExp(`^(?:${r.re})$`, "i");
+      if (testRe.test(matched) || low === r.re.toLowerCase()) {
+        return r.term;
+      }
+    }
+    return null;
+  }
+
+  function linkifyTerms(rawText, excludeTerm = null) {
+    const escaped = esc(rawText);
+    return escaped.replace(COMBINED_TERM_RE, (match) => {
+      const targetTerm = resolveRuleForMatch(match);
+      if (!targetTerm || targetTerm === excludeTerm) return match;
+      return `<button type="button" class="inline-term" data-term="${esc(targetTerm)}" title="點擊查看「${esc(targetTerm)}」解釋">${match}</button>`;
+    });
+  }
 
   function esc(str) {
     return String(str ?? "")
@@ -44,7 +107,7 @@
     }
   }
 
-  function openTermModal(termName) {
+  function openTermModal(termName, { fromBack = false } = {}) {
     if (!storyState.data) return;
     const item = (storyState.data.glossary || []).find(
       (g) => g.term === termName || g.term.toLowerCase().includes(termName.toLowerCase())
@@ -52,11 +115,36 @@
     if (!item) return;
 
     const modal = document.getElementById("termModal");
+    const isAlreadyOpen = !modal.classList.contains("hidden");
+    if (!fromBack && isAlreadyOpen && storyState.activeTerm && storyState.activeTerm !== item.term) {
+      storyState.termHistory.push(storyState.activeTerm);
+    } else if (!isAlreadyOpen) {
+      storyState.termHistory = [];
+    }
+    storyState.activeTerm = item.term;
+
+    const backBtn = document.getElementById("termModalBackBtn");
+    if (backBtn) {
+      if (storyState.termHistory.length > 0) {
+        const prev = storyState.termHistory[storyState.termHistory.length - 1];
+        backBtn.textContent = `← 返回「${prev.split("（")[0]}」`;
+        backBtn.classList.remove("hidden");
+      } else {
+        backBtn.classList.add("hidden");
+      }
+    }
+
     document.getElementById("termModalTitle").textContent = item.term;
     document.getElementById("termModalCat").textContent = item.category;
     document.getElementById("termModalShort").textContent = item.short;
-    document.getElementById("termModalDetail").textContent = item.detail;
+    document.getElementById("termModalDetail").innerHTML = linkifyTerms(item.detail, item.term);
     modal.classList.remove("hidden");
+  }
+
+  function closeTermModal() {
+    document.getElementById("termModal")?.classList.add("hidden");
+    storyState.termHistory = [];
+    storyState.activeTerm = null;
   }
 
   function renderStoryline() {
@@ -151,11 +239,11 @@
                 <h3 class="chapter-title">${esc(ch.title)}</h3>
                 <p class="chapter-subtitle">${esc(ch.subtitle)}</p>
 
-                <p class="chapter-plot">${esc(ch.plot)}</p>
+                <p class="chapter-plot">${linkifyTerms(ch.plot)}</p>
 
                 <div class="chapter-easter-box">
                   <span class="easter-label">💡 關鍵彩蛋與伏筆</span>
-                  <p>${esc(ch.easter_eggs)}</p>
+                  <p>${linkifyTerms(ch.easter_eggs)}</p>
                 </div>
 
                 ${termChips ? `<div class="chapter-terms-row">${termChips}</div>` : ""}
@@ -177,7 +265,7 @@
                 <span class="season-period">${esc(season.period)}</span>
               </div>
               <h2 class="season-title">${esc(season.title)}</h2>
-              <p class="season-summary">${esc(season.summary)}</p>
+              <p class="season-summary">${linkifyTerms(season.summary)}</p>
             </div>
             <div class="chapter-list">${cardsHtml}</div>
           </section>
@@ -188,7 +276,8 @@
     container.innerHTML = `
       <div class="story-intro-card">
         <div class="story-tagline">${esc(data.tagline)}</div>
-        <p>${esc(data.intro)}</p>
+        <p>${linkifyTerms(data.intro)}</p>
+        <div class="story-inline-tip">👆 閱讀小技巧：點擊文章裡有虛線底線的世界觀名詞，就能直接看白話解釋，不用切換分頁。</div>
       </div>
 
       <div class="story-filter-bar">
@@ -242,10 +331,6 @@
       });
     });
 
-    container.querySelectorAll("[data-term]").forEach((btn) => {
-      btn.addEventListener("click", () => openTermModal(btn.dataset.term));
-    });
-
     container.querySelectorAll("[data-open-map-route]").forEach((btn) => {
       btn.addEventListener("click", () => {
         window.AespaApp?.openMapRoute?.(btn.dataset.openMapRoute);
@@ -291,7 +376,7 @@
               <span class="glossary-cat-pill">${esc(g.category)}</span>
             </div>
             <div class="glossary-short">${esc(g.short)}</div>
-            <p class="glossary-detail">${esc(g.detail)}</p>
+            <p class="glossary-detail">${linkifyTerms(g.detail, g.term)}</p>
           </article>
         `
           )
@@ -321,7 +406,7 @@
   function renderCharactersTab(container, data) {
     container.innerHTML = `
       <div class="story-section-lead">
-        從第一季「曠野戰鬥小隊（搭配 æ 虛擬分身與高科技裝備）」，到第三季《Supernova》覺醒為「超人類異能者（Superbeing）」，一次看懂四位成員與兩大關鍵角色的能力演變。
+        ${linkifyTerms("從第一季「曠野戰鬥小隊（搭配 æ 虛擬分身與高科技裝備）」，到第三季《Supernova》覺醒為「超人類異能者（Superbeing）」，一次看懂四位成員與兩大關鍵角色的能力演變。")}
       </div>
       <div class="char-grid">
         ${(data.characters || [])
@@ -331,7 +416,7 @@
             <div class="char-header">
               <div>
                 <h3 class="char-name">${esc(c.name)}</h3>
-                <div class="char-ae">${esc(c.ae_name)}</div>
+                <div class="char-ae">${linkifyTerms(c.ae_name)}</div>
               </div>
               <span class="char-emblem">${esc(c.emblem)}</span>
             </div>
@@ -339,17 +424,17 @@
             <div class="char-phase-box">
               <div class="char-phase-label">Season 1 · 曠野戰鬥定位</div>
               <div class="char-phase-title">${esc(c.s1_role)}</div>
-              <p>${esc(c.s1_desc)}</p>
+              <p>${linkifyTerms(c.s1_desc)}</p>
             </div>
 
             <div class="char-phase-box accent">
               <div class="char-phase-label">Season 3+ · 多重宇宙超能力覺醒</div>
               <div class="char-phase-title">${esc(c.s3_power)}</div>
-              <p>${esc(c.s3_desc)}</p>
+              <p>${linkifyTerms(c.s3_desc)}</p>
             </div>
 
             <div class="char-moment">
-              <strong>高光時刻：</strong>${esc(c.key_moment)}
+              <strong>高光時刻：</strong>${linkifyTerms(c.key_moment)}
             </div>
           </article>
         `
@@ -363,7 +448,7 @@
     const dims = data.dimensions || [];
     container.innerHTML = `
       <div class="story-section-lead">
-        一張圖看懂 SMCU 六大空間次元的層級關係：從人類居住的現實地球，一路深入虛擬平面、曠野荒原、平行多重宇宙，直到最底層的潛意識本源「ETHER」。
+        ${linkifyTerms("一張圖看懂 SMCU 六大空間次元的層級關係：從人類居住的現實地球，一路深入虛擬平面、曠野荒原、平行多重宇宙，直到最底層的潛意識本源「ETHER」。")}
       </div>
       <div class="dim-flow">
         ${dims
@@ -375,7 +460,7 @@
               <h3>${esc(d.name)}</h3>
               <span class="dim-badge">${esc(d.badge)}</span>
             </div>
-            <p>${esc(d.summary)}</p>
+            <p>${linkifyTerms(d.summary)}</p>
           </div>
           ${idx < dims.length - 1 ? '<div class="dim-connector" aria-hidden="true">↕</div>' : ""}
         `
@@ -462,12 +547,38 @@
       });
     });
 
-    document.getElementById("closeTermModalBtn")?.addEventListener("click", () => {
-      document.getElementById("termModal").classList.add("hidden");
+    // Delegated inline-term & #chip click handler across all storyline views & inside termModal
+    document.getElementById("storylineContent")?.addEventListener("click", (ev) => {
+      const termBtn = ev.target.closest("[data-term]");
+      if (termBtn) {
+        ev.preventDefault();
+        openTermModal(termBtn.dataset.term);
+      }
     });
+
     document.getElementById("termModal")?.addEventListener("click", (ev) => {
       if (ev.target.id === "termModal") {
-        document.getElementById("termModal").classList.add("hidden");
+        closeTermModal();
+        return;
+      }
+      const termBtn = ev.target.closest("[data-term]");
+      if (termBtn) {
+        ev.preventDefault();
+        openTermModal(termBtn.dataset.term);
+      }
+    });
+
+    document.getElementById("termModalBackBtn")?.addEventListener("click", () => {
+      const prev = storyState.termHistory.pop();
+      if (prev) openTermModal(prev, { fromBack: true });
+    });
+
+    document.getElementById("closeTermModalBtn")?.addEventListener("click", closeTermModal);
+
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") {
+        const modal = document.getElementById("termModal");
+        if (modal && !modal.classList.contains("hidden")) closeTermModal();
       }
     });
   }
