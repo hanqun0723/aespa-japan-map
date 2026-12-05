@@ -1,10 +1,10 @@
-const CACHE_NAME = "aespa-map-v9";
+const CACHE_NAME = "aespa-map-v10";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=9",
-  "./storyline.js?v=9",
-  "./app.js?v=9",
+  "./styles.css?v=10",
+  "./storyline.js?v=10",
+  "./app.js?v=10",
   "./data/storyline.json",
   "./manifest.webmanifest",
   "./assets/icon.svg"

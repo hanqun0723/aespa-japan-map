@@ -2316,11 +2316,11 @@ textarea {
     bottom: calc(56px + env(safe-area-inset-bottom, 0px));
     height: 70dvh;
     padding-bottom: 0;
-    transform: translateY(calc(100% - 46px));
+    transform: translateY(calc(100% - 52px));
   }
 
   .map-floating-controls {
-    bottom: calc(114px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(120px + env(safe-area-inset-bottom, 0px));
   }
 
   .detail-card {
