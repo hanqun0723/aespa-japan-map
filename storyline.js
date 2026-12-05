@@ -42,10 +42,10 @@
     { re: "ETHER", term: "ETHER（乙太／潛意識世界）", word: true },
     { re: "乙太之境", term: "ETHER（乙太／潛意識世界）" },
     { re: "乙太", term: "ETHER（乙太／潛意識世界）" },
-    { re: "nævis", term: "nævis（那維斯）", word: true },
+    { re: "nævis", term: "nævis（那維斯）" },
     { re: "na維斯", term: "nævis（那維斯）" },
     { re: "那維斯", term: "nævis（那維斯）" },
-    { re: "æ-(?:Karina|Giselle|Winter|Ningning|aespa)", term: "æ（ae / 虛擬分身）", word: true },
+    { re: "æ-(?:Karina|Giselle|Winter|Ningning|aespa)", term: "æ（ae / 虛擬分身）" },
     { re: "虛擬分身", term: "æ（ae / 虛擬分身）" },
     { re: "(?<![A-Za-z])æ(?![A-Za-z])", term: "æ（ae / 虛擬分身）" },
   ];
