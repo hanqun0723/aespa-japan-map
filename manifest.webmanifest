@@ -1,7 +1,7 @@
 {
-  "name": "aespa 日本聖地巡禮地圖",
-  "short_name": "aespa 聖地地圖",
-  "description": "aespa (Karina / Giselle / Winter / Ningning) 東京與全日本打卡美食、咖啡廳、購物與景點巡禮地圖",
+  "name": "aespa App｜日本聖地地圖・世界觀故事線",
+  "short_name": "aespa App",
+  "description": "aespa (Karina / Giselle / Winter / Ningning) 全方位應援 App：日本聖地巡禮地圖與 SMCU 2020–2026 完整故事線",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

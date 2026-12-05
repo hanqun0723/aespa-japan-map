@@ -1,0 +1,481 @@
+(() => {
+  "use strict";
+
+  const READ_KEY = "aespa_story_read_v1";
+
+  const storyState = {
+    data: null,
+    subTab: "timeline", // timeline | glossary | characters | dimensions
+    seasonFilter: "ALL",
+    glossaryCat: "ALL",
+    search: "",
+    readSet: new Set(JSON.parse(localStorage.getItem(READ_KEY) || "[]")),
+  };
+
+  function esc(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function saveReadSet() {
+    localStorage.setItem(READ_KEY, JSON.stringify([...storyState.readSet]));
+  }
+
+  async function initStoryline() {
+    if (storyState.data) {
+      renderStoryline();
+      return;
+    }
+    try {
+      const res = await fetch(`./data/storyline.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      storyState.data = await res.json();
+      renderStoryline();
+      renderHubView();
+    } catch (err) {
+      const el = document.getElementById("storylineContent");
+      if (el) {
+        el.innerHTML = `<div class="story-empty">無法載入故事線資料：${esc(err.message)}</div>`;
+      }
+    }
+  }
+
+  function openTermModal(termName) {
+    if (!storyState.data) return;
+    const item = (storyState.data.glossary || []).find(
+      (g) => g.term === termName || g.term.toLowerCase().includes(termName.toLowerCase())
+    );
+    if (!item) return;
+
+    const modal = document.getElementById("termModal");
+    document.getElementById("termModalTitle").textContent = item.term;
+    document.getElementById("termModalCat").textContent = item.category;
+    document.getElementById("termModalShort").textContent = item.short;
+    document.getElementById("termModalDetail").textContent = item.detail;
+    modal.classList.remove("hidden");
+  }
+
+  function renderStoryline() {
+    const data = storyState.data;
+    if (!data) return;
+
+    const totalCh = (data.chapters || []).length;
+    const readCount = (data.chapters || []).filter((c) => storyState.readSet.has(c.id)).length;
+    const pct = totalCh ? Math.round((readCount / totalCh) * 100) : 0;
+
+    // Update header progress
+    const progText = document.getElementById("storyProgressText");
+    const progBar = document.getElementById("storyProgressFill");
+    if (progText) progText.textContent = `已追進度 ${readCount} / ${totalCh} 篇（${pct}%）`;
+    if (progBar) progBar.style.width = `${pct}%`;
+
+    // Sub-tab active states
+    document.querySelectorAll(".story-subtab").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.subtab === storyState.subTab);
+    });
+
+    const container = document.getElementById("storylineContent");
+    if (!container) return;
+
+    if (storyState.subTab === "timeline") {
+      renderTimelineTab(container, data);
+    } else if (storyState.subTab === "glossary") {
+      renderGlossaryTab(container, data);
+    } else if (storyState.subTab === "characters") {
+      renderCharactersTab(container, data);
+    } else if (storyState.subTab === "dimensions") {
+      renderDimensionsTab(container, data);
+    }
+  }
+
+  function renderTimelineTab(container, data) {
+    const seasonButtons = [
+      { id: "ALL", label: "全部 4 季" },
+      ...(data.seasons || []).map((s) => ({ id: s.id, label: `${s.code} · ${s.title.split("：")[0]}` })),
+    ];
+
+    const q = storyState.search.trim().toLowerCase();
+    const seasonsToRender = (data.seasons || []).filter(
+      (s) => storyState.seasonFilter === "ALL" || s.id === storyState.seasonFilter
+    );
+
+    const sectionsHtml = seasonsToRender
+      .map((season) => {
+        const chs = (data.chapters || []).filter((c) => {
+          if (c.season !== season.id) return false;
+          if (!q) return true;
+          const hay = [c.title, c.subtitle, c.plot, c.easter_eggs, c.date, ...(c.terms || [])]
+            .join(" ")
+            .toLowerCase();
+          return hay.includes(q);
+        });
+        if (!chs.length) return "";
+
+        const cardsHtml = chs
+          .map((ch) => {
+            const isRead = storyState.readSet.has(ch.id);
+            const termChips = (ch.terms || [])
+              .map(
+                (t) =>
+                  `<button type="button" class="story-term-chip" data-term="${esc(t)}"># ${esc(t.split("（")[0])}</button>`
+              )
+              .join("");
+
+            const videoBtns = (ch.videos || [])
+              .map(
+                (v) =>
+                  `<a class="story-action-btn" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${esc(v.label)}</a>`
+              )
+              .join("");
+
+            const mapRouteBtn = ch.map_route_id
+              ? `<button type="button" class="story-action-btn primary" data-open-map-route="${esc(ch.map_route_id)}">📍 在地圖上看新宿 MV 路線</button>`
+              : "";
+
+            return `
+              <article class="chapter-card ${isRead ? "is-read" : ""}" style="--season-color:${esc(season.color)};">
+                <div class="chapter-top-row">
+                  <div class="chapter-badges">
+                    <span class="ep-badge">${esc(ch.ep)}</span>
+                    <span class="date-badge">${esc(ch.date)}</span>
+                  </div>
+                  <button type="button" class="read-toggle-btn ${isRead ? "active" : ""}" data-read-id="${esc(ch.id)}">
+                    ${isRead ? "✅ 已讀" : "○ 標記已讀"}
+                  </button>
+                </div>
+
+                <h3 class="chapter-title">${esc(ch.title)}</h3>
+                <p class="chapter-subtitle">${esc(ch.subtitle)}</p>
+
+                <p class="chapter-plot">${esc(ch.plot)}</p>
+
+                <div class="chapter-easter-box">
+                  <span class="easter-label">💡 關鍵彩蛋與伏筆</span>
+                  <p>${esc(ch.easter_eggs)}</p>
+                </div>
+
+                ${termChips ? `<div class="chapter-terms-row">${termChips}</div>` : ""}
+
+                <div class="chapter-actions-row">
+                  ${videoBtns}
+                  ${mapRouteBtn}
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        return `
+          <section class="season-block" style="--season-color:${esc(season.color)};">
+            <div class="season-banner">
+              <div class="season-banner-meta">
+                <span class="season-code">${esc(season.code)}</span>
+                <span class="season-period">${esc(season.period)}</span>
+              </div>
+              <h2 class="season-title">${esc(season.title)}</h2>
+              <p class="season-summary">${esc(season.summary)}</p>
+            </div>
+            <div class="chapter-list">${cardsHtml}</div>
+          </section>
+        `;
+      })
+      .join("");
+
+    container.innerHTML = `
+      <div class="story-intro-card">
+        <div class="story-tagline">${esc(data.tagline)}</div>
+        <p>${esc(data.intro)}</p>
+      </div>
+
+      <div class="story-filter-bar">
+        <div class="story-search-wrap">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input id="storySearchInput" type="search" value="${esc(storyState.search)}" placeholder="搜尋劇情、歌名、黑曼巴、Supernova、ETHER…" autocomplete="off" />
+        </div>
+        <div class="story-pills-row">
+          ${seasonButtons
+            .map(
+              (b) =>
+                `<button type="button" class="story-pill ${storyState.seasonFilter === b.id ? "active" : ""}" data-season="${esc(b.id)}">${esc(b.label)}</button>`
+            )
+            .join("")}
+        </div>
+      </div>
+
+      ${sectionsHtml || '<div class="story-empty">找不到符合關鍵字的劇情篇章</div>'}
+    `;
+
+    const searchInput = document.getElementById("storySearchInput");
+    searchInput?.addEventListener("input", (e) => {
+      storyState.search = e.target.value;
+      const pos = e.target.selectionStart;
+      renderTimelineTab(container, data);
+      const nextInput = document.getElementById("storySearchInput");
+      if (nextInput) {
+        nextInput.focus();
+        nextInput.setSelectionRange(pos, pos);
+      }
+    });
+
+    container.querySelectorAll("[data-season]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        storyState.seasonFilter = btn.dataset.season;
+        renderStoryline();
+      });
+    });
+
+    container.querySelectorAll("[data-read-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.readId;
+        if (storyState.readSet.has(id)) storyState.readSet.delete(id);
+        else storyState.readSet.add(id);
+        saveReadSet();
+        renderStoryline();
+        renderHubView();
+      });
+    });
+
+    container.querySelectorAll("[data-term]").forEach((btn) => {
+      btn.addEventListener("click", () => openTermModal(btn.dataset.term));
+    });
+
+    container.querySelectorAll("[data-open-map-route]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        window.AespaApp?.openMapRoute?.(btn.dataset.openMapRoute);
+      });
+    });
+  }
+
+  function renderGlossaryTab(container, data) {
+    const cats = ["ALL", "空間次元", "系統狀態", "關鍵角色", "核心概念"];
+    const q = storyState.search.trim().toLowerCase();
+    const list = (data.glossary || []).filter((g) => {
+      if (storyState.glossaryCat !== "ALL" && g.category !== storyState.glossaryCat) return false;
+      if (!q) return true;
+      return `${g.term} ${g.short} ${g.detail} ${g.category}`.toLowerCase().includes(q);
+    });
+
+    container.innerHTML = `
+      <div class="story-filter-bar">
+        <div class="story-search-wrap">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input id="glossarySearchInput" type="search" value="${esc(storyState.search)}" placeholder="搜尋名詞：SYNK、KWANGYA、P.O.S、ETHER…" autocomplete="off" />
+        </div>
+        <div class="story-pills-row">
+          ${cats
+            .map(
+              (c) =>
+                `<button type="button" class="story-pill ${storyState.glossaryCat === c ? "active" : ""}" data-gcat="${esc(c)}">${c === "ALL" ? "全部名詞" : esc(c)}</button>`
+            )
+            .join("")}
+        </div>
+      </div>
+
+      <div class="glossary-grid">
+        ${list
+          .map(
+            (g) => `
+          <article class="glossary-card">
+            <div class="glossary-card-top">
+              <h3>${esc(g.term)}</h3>
+              <span class="glossary-cat-pill">${esc(g.category)}</span>
+            </div>
+            <div class="glossary-short">${esc(g.short)}</div>
+            <p class="glossary-detail">${esc(g.detail)}</p>
+          </article>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+
+    document.getElementById("glossarySearchInput")?.addEventListener("input", (e) => {
+      storyState.search = e.target.value;
+      const pos = e.target.selectionStart;
+      renderGlossaryTab(container, data);
+      const nextInput = document.getElementById("glossarySearchInput");
+      if (nextInput) {
+        nextInput.focus();
+        nextInput.setSelectionRange(pos, pos);
+      }
+    });
+
+    container.querySelectorAll("[data-gcat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        storyState.glossaryCat = btn.dataset.gcat;
+        renderStoryline();
+      });
+    });
+  }
+
+  function renderCharactersTab(container, data) {
+    container.innerHTML = `
+      <div class="story-section-lead">
+        從第一季「曠野戰鬥小隊（搭配 æ 虛擬分身與高科技裝備）」，到第三季《Supernova》覺醒為「超人類異能者（Superbeing）」，一次看懂四位成員與兩大關鍵角色的能力演變。
+      </div>
+      <div class="char-grid">
+        ${(data.characters || [])
+          .map(
+            (c) => `
+          <article class="char-card" style="--char-color:${esc(c.color)};--char-soft:${esc(c.softBg)};">
+            <div class="char-header">
+              <div>
+                <h3 class="char-name">${esc(c.name)}</h3>
+                <div class="char-ae">${esc(c.ae_name)}</div>
+              </div>
+              <span class="char-emblem">${esc(c.emblem)}</span>
+            </div>
+
+            <div class="char-phase-box">
+              <div class="char-phase-label">Season 1 · 曠野戰鬥定位</div>
+              <div class="char-phase-title">${esc(c.s1_role)}</div>
+              <p>${esc(c.s1_desc)}</p>
+            </div>
+
+            <div class="char-phase-box accent">
+              <div class="char-phase-label">Season 3+ · 多重宇宙超能力覺醒</div>
+              <div class="char-phase-title">${esc(c.s3_power)}</div>
+              <p>${esc(c.s3_desc)}</p>
+            </div>
+
+            <div class="char-moment">
+              <strong>高光時刻：</strong>${esc(c.key_moment)}
+            </div>
+          </article>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  function renderDimensionsTab(container, data) {
+    const dims = data.dimensions || [];
+    container.innerHTML = `
+      <div class="story-section-lead">
+        一張圖看懂 SMCU 六大空間次元的層級關係：從人類居住的現實地球，一路深入虛擬平面、曠野荒原、平行多重宇宙，直到最底層的潛意識本源「ETHER」。
+      </div>
+      <div class="dim-flow">
+        ${dims
+          .map(
+            (d, idx) => `
+          <div class="dim-node" style="--dim-color:${esc(d.color)};">
+            <div class="dim-node-head">
+              <span class="dim-step">0${idx + 1}</span>
+              <h3>${esc(d.name)}</h3>
+              <span class="dim-badge">${esc(d.badge)}</span>
+            </div>
+            <p>${esc(d.summary)}</p>
+          </div>
+          ${idx < dims.length - 1 ? '<div class="dim-connector" aria-hidden="true">↕</div>' : ""}
+        `
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  function renderHubView() {
+    const hub = document.getElementById("hubContent");
+    if (!hub || !storyState.data) return;
+
+    const totalCh = (storyState.data.chapters || []).length;
+    const readCount = (storyState.data.chapters || []).filter((c) => storyState.readSet.has(c.id)).length;
+    const placesCount = window.AespaApp?.getPlacesCount?.() || 102;
+
+    const roadmapHtml = (storyState.data.roadmap || [])
+      .map(
+        (r) => `
+      <div class="hub-roadmap-card">
+        <div class="hub-card-icon">${esc(r.icon)}</div>
+        <div class="hub-card-body">
+          <div class="hub-card-title-row">
+            <h3>${esc(r.title)}</h3>
+            <span class="hub-pill soon">${esc(r.status)}</span>
+          </div>
+          <p>${esc(r.desc)}</p>
+        </div>
+      </div>
+    `
+      )
+      .join("");
+
+    hub.innerHTML = `
+      <div class="hub-hero">
+        <h2>aespa 全方位應援 App</h2>
+        <p>整合聖地巡禮地圖、SMCU 完整故事線，以及未來將陸續加入的人物檔案、專輯歌曲、應援口號與行事曆。</p>
+      </div>
+
+      <h3 class="hub-section-title">已上線功能</h3>
+      <div class="hub-active-grid">
+        <button type="button" class="hub-active-card" data-jump-tab="map">
+          <div class="hub-card-icon">📍</div>
+          <div class="hub-card-body">
+            <div class="hub-card-title-row">
+              <h3>日本聖地巡禮地圖</h3>
+              <span class="hub-pill live">已上線</span>
+            </div>
+            <p>已收錄 ${placesCount} 處精準定位點位（含東京 61 處）、成員原貼文連結、Google Maps 導航與遠端編輯。</p>
+          </div>
+        </button>
+
+        <button type="button" class="hub-active-card" data-jump-tab="story">
+          <div class="hub-card-icon">🌌</div>
+          <div class="hub-card-body">
+            <div class="hub-card-title-row">
+              <h3>aespa 完整故事線</h3>
+              <span class="hub-pill live">已上線</span>
+            </div>
+            <p>2020–2026 四季 ${totalCh} 篇編年史、16 個世界觀名詞詞典、角色能力演化與次元架構圖（已讀 ${readCount}/${totalCh}）。</p>
+          </div>
+        </button>
+      </div>
+
+      <h3 class="hub-section-title">接下來即將整合的模組</h3>
+      <div class="hub-roadmap-grid">${roadmapHtml}</div>
+    `;
+
+    hub.querySelectorAll("[data-jump-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        window.AespaApp?.switchTab?.(btn.dataset.jumpTab);
+      });
+    });
+  }
+
+  function bindStorylineChrome() {
+    document.querySelectorAll(".story-subtab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        storyState.subTab = btn.dataset.subtab;
+        storyState.search = "";
+        renderStoryline();
+        document.getElementById("storylineView")?.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("closeTermModalBtn")?.addEventListener("click", () => {
+      document.getElementById("termModal").classList.add("hidden");
+    });
+    document.getElementById("termModal")?.addEventListener("click", (ev) => {
+      if (ev.target.id === "termModal") {
+        document.getElementById("termModal").classList.add("hidden");
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", bindStorylineChrome);
+
+  window.AespaStoryline = {
+    init: initStoryline,
+    refreshHub: renderHubView,
+  };
+})();

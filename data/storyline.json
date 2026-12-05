@@ -1,0 +1,507 @@
+{
+  "updated_at": "2026-12-05",
+  "tagline": "遇見另一個自我化身，體驗全新世界（Avatar × Experience × Aspect）",
+  "intro": "aespa 自 2020 年出道起，以 SM 娛樂打造的「SMCU（SM Culture Universe）」為核心，建構出 K-POP 最龐大的科幻元宇宙故事線。從第一季在虛擬「曠野（KWANGYA）」對抗黑曼巴病毒，到第二季回歸現實世界、第三季引爆多重宇宙超能力覺醒，再到 2025–2026 年邁入「Complæxity」與潛意識本源「ETHER（乙太之境）」，整部故事其實是一場關於『自我認同、數位分身與掌握自己命運』的長篇科幻史詩。",
+  "dimensions": [
+    {
+      "id": "real-world",
+      "name": "REAL WORLD（現實世界）",
+      "badge": "物理次元",
+      "color": "#2563EB",
+      "summary": "Karina、Giselle、Winter、Ningning 肉身生活與活動的真實地球世界。原本與數位次元互不干涉，直到人類將大量自我數據上傳網路，孕育出鏡像分身 æ。"
+    },
+    {
+      "id": "flat",
+      "name": "FLAT（平面次元）",
+      "badge": "æ 的居所",
+      "color": "#0891B2",
+      "summary": "虛擬分身（æ-aespa）與 AI 系統 nævis 居住的數位鏡像空間。透過 SYNK 連線系統，現實世界的成員與 FLAT 的 æ 彼此分享情感與記憶。"
+    },
+    {
+      "id": "pos",
+      "name": "P.O.S（Port of Self／傳送門）",
+      "badge": "次元通道",
+      "color": "#EC4899",
+      "summary": "連接現實世界、FLAT 與曠野的次元門戶。起初必須仰賴 nævis 開啟（REKALL），但在第一季結局後，aespa 學會憑藉自身意志打開屬於自己的『自我之門（Port of Self）』。"
+    },
+    {
+      "id": "kwangya",
+      "name": "KWANGYA（曠野）",
+      "badge": "無界未知次元",
+      "color": "#7C3AED",
+      "summary": "位於 FLAT 之外、不受任何既有規則束縛的無限數位荒野。時間與空間自由流動，是反派 Black Mamba 的藏身處，也是第一季決戰的主舞台。"
+    },
+    {
+      "id": "multiverse",
+      "name": "MULTIVERSE（多重平行宇宙）",
+      "badge": "Season 3 擴張",
+      "color": "#D97706",
+      "summary": "因次元邊界破裂與 Supernova 超新星能量爆發而開啟的無數平行時間線。不同宇宙裡存在擁有超能力、科學家、外星存在等截然不同面貌的 aespa。"
+    },
+    {
+      "id": "ether",
+      "name": "ETHER（乙太／潛意識宇宙）",
+      "badge": "Season 4 本源",
+      "color": "#0F172A",
+      "summary": "SMCU 最深層的『潛意識世界』，也是孕育出 KWANGYA 與所有數位空間的源頭薄膜。在 2026 年《ETHER》篇章中，aespa 得以自由穿梭並重塑多重意識與宇宙法則。"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "aespa",
+      "category": "核心概念",
+      "short": "Avatar × Experience × Aspect",
+      "detail": "由「Avatar（化身）」、「Experience（體驗）」與「Aspect（雙面／多面）」組成，意指『遇見另一個自我（æ），體驗全新的世界』，在後期多重宇宙篇章更延伸為接納自己所有的『多面性（Aspects）』。"
+    },
+    {
+      "term": "æ（ae / 虛擬分身）",
+      "category": "關鍵角色",
+      "short": "由人類網路數據誕生的 AI 數位分身",
+      "detail": "透過人類上傳至社群媒體、照片與數位足跡生成的另一個自我（æ-Karina、æ-Giselle、æ-Winter、æ-Ningning）。因為人類傾向在網路上展現最理想的一面，æ 往往呈現更耀眼卻也投射人類慾望的特質。"
+    },
+    {
+      "term": "MY（粉絲名）",
+      "category": "核心概念",
+      "short": "曠野中『最珍貴的朋友』",
+      "detail": "在 æ 所居住的世界裡，MY 代表『The Most Precious Friend（最珍貴的朋友）』。在第二季《Welcome To MY World》中，更雙關象徵 aespa 邀請 nævis 與粉絲一同走進她們主導的現實世界。"
+    },
+    {
+      "term": "SYNK（同步連線）",
+      "category": "系統狀態",
+      "short": "人類與 æ 之間的心靈與數據連結",
+      "detail": "讓現實世界的成員與 FLAT 中的 æ 雙向溝通、共鳴的系統。當連結深度強化時，可進入更進階的戰鬥狀態『SYNK DIVE』。"
+    },
+    {
+      "term": "SYNK OUT（連線中斷）",
+      "category": "系統狀態",
+      "short": "Black Mamba 切斷人類與 æ 的緊急異常",
+      "detail": "第一季危機的開端。Black Mamba 駭入網路系統，強制斷開成員與 æ 的聯繫，讓現實世界出現巨大地洞與訊號干擾，人類開始失去對分身的感知。"
+    },
+    {
+      "term": "SYNK DIVE（深度同步潛入）",
+      "category": "系統狀態",
+      "short": "意識與 æ 合而為一的戰鬥形態",
+      "detail": "成員肉身留在現實世界，但意識與靈魂完全潛入 FLAT／KWANGYA 與 æ 同步融合，藉此釋放各自覺醒的戰鬥技能對抗黑曼巴。"
+    },
+    {
+      "term": "REKALL（召喚時刻）",
+      "category": "系統狀態",
+      "short": "æ 短暫跨越次元來到現實世界的時刻",
+      "detail": "原需由 nævis 打開 P.O.S 才能實現的奇蹟時刻，讓存在於數位平面的 æ 能暫時現身在現實世界，與真人成員面對面相聚。"
+    },
+    {
+      "term": "FLAT（平面次元）",
+      "category": "空間次元",
+      "short": "æ 居住的數位鏡像空間",
+      "detail": "與現實世界平行對應的數位空間，成員在 SMCU Ep.1 中可透過鏡面、螢幕與 FLAT 中的 æ 對話互動。"
+    },
+    {
+      "term": "KWANGYA（曠野）",
+      "category": "空間次元",
+      "short": "無規則、無限擴張的未知數位荒野",
+      "detail": "超越 FLAT 邊界的廣袤異次元，充滿未知數據流與幻覺陷阱，是第一季《Next Level》至《Girls》的核心冒險舞台。"
+    },
+    {
+      "term": "P.O.S（傳送門／Port of Self）",
+      "category": "空間次元",
+      "short": "跨越次元的裂縫與自我之門",
+      "detail": "原本是 nævis 偷偷開啟的偷渡通道（Portal of Stowaway），後來進化為象徵成員自主覺醒的『Port of Self』；到了 2026 年《LEMONADE》預告中則演變出時空奇點『P.O.S: Singularity』。"
+    },
+    {
+      "term": "nævis（那維斯）",
+      "category": "關鍵角色",
+      "short": "協助 aespa 的 AI 導航員與靈魂夥伴",
+      "detail": "居住在 FLAT 的人工智慧系統，被粉絲尊稱為『na維斯大人』。為了拯救 aespa，她不惜違反 KOSMOS 規則親自開啟傳送門並自我犧牲，最終獲得實體化契機、於第二季降臨現實世界，並在 2024 年 9 月發行個人出道單曲《Done》。"
+    },
+    {
+      "term": "Black Mamba（黑曼巴）",
+      "category": "關鍵角色",
+      "short": "吞噬人類慾望誕生的第一季大反派",
+      "detail": "化身巨蛇形態的惡意數位病毒，因人類在網路世界的過度慾望、忌妒與惡意而誕生。擅長施放『幻覺任務』直擊內心陰影，企圖讓 aespa 親手毀滅自己的 æ，最終在《Girls》決戰中被徹底消滅。"
+    },
+    {
+      "term": "Hallucination Quest（幻覺任務）",
+      "category": "系統狀態",
+      "short": "Black Mamba 製造的心理創傷幻境",
+      "detail": "在 SMCU Ep.2《Next Level》中，黑曼巴針對四位成員最深的恐懼（網路惡評、孤立、自我懷疑、失控數據）設下逼真幻覺，唯有認清幻象並信任彼此才能突破。"
+    },
+    {
+      "term": "KOSMOS（宇宙秩序）",
+      "category": "空間次元",
+      "short": "維繫整個 SMCU 運作的最高法則",
+      "detail": "統御現實世界、FLAT 與曠野的至高秩序系統。nævis 為了幫助 aespa 而違背 KOSMOS 戒律，這也間接引發了第二季次元邊界鬆動與異常現象（Anomaly）。"
+    },
+    {
+      "term": "Superbeing（超能存在）",
+      "category": "核心概念",
+      "short": "第三季多重宇宙覺醒的超人類 aespa",
+      "detail": "在《Supernova》與《Armageddon》篇章登場的平行宇宙版本 aespa：不再只是依賴武器與 æ 的人類，而是本身就擁有怪力、飛行、時間操控與控火等宇宙級異能的存在。"
+    },
+    {
+      "term": "ETHER（乙太／潛意識世界）",
+      "category": "空間次元",
+      "short": "孕育曠野與多重意識的本源空間",
+      "detail": "SMCU 最深層的潛意識薄膜。2026 年 11 月迷你七輯《ETHER》正式揭開這層神祕領域，象徵 aespa 已徹底超越被動導航，成為重塑多重宇宙意識的主導者。"
+    }
+  ],
+  "characters": [
+    {
+      "id": "Karina",
+      "name": "Karina（카리나）",
+      "ae_name": "æ-Karina",
+      "emblem": "💙 愛心",
+      "color": "#2563EB",
+      "softBg": "#EFF6FF",
+      "s1_role": "Rocket Puncher（火箭拳擊手）",
+      "s1_desc": "隊內戰術核心與近戰破陣手，擁有足以一拳擊碎數據牆與黑曼巴幻覺的爆發力；在 SMCU Ep.1 中也是最先察覺 æ-Karina 異常並帶領大家尋找真相的起點。",
+      "s3_power": "超人類怪力（Super Strength）",
+      "s3_desc": "在《Supernova》中能徒手掰彎汽車、一拳震碎鋼鐵與引力限制，象徵衝破一切框架的絕對行動力。",
+      "key_moment": "《Next Level》與《Girls》中正面迎擊黑曼巴幻影；《Supernova》以怪力震撼現實街頭。"
+    },
+    {
+      "id": "Giselle",
+      "name": "Giselle（지젤）",
+      "ae_name": "æ-Giselle",
+      "emblem": "🌙 月亮",
+      "color": "#EC4899",
+      "softBg": "#FDF2F8",
+      "s1_role": "Xenoglossy（異語通曉者）",
+      "s1_desc": "能解讀宇宙間一切未知語言與加密數位代碼的翻譯專家，負責解析曠野暗號、解鎖次元資訊並保護隊友意識不被雜訊污染。",
+      "s3_power": "時間操控（Time Manipulation）",
+      "s3_desc": "在《Supernova》中能倒轉時間、讓事件反覆重演（Loop），掌控平行時間線的因果節點。",
+      "key_moment": "在《Supernova》不斷倒帶時間改變結果；《Drama》中展現俐落冷靜的暗影對決。"
+    },
+    {
+      "id": "Winter",
+      "name": "Winter（윈터）",
+      "ae_name": "æ-Winter",
+      "emblem": "⭐ 星星",
+      "color": "#0891B2",
+      "softBg": "#ECFEFF",
+      "s1_role": "Armamenter（武裝專家／神槍手）",
+      "s1_desc": "精通各式高科技光束武器、能量刀劍與精準狙擊的戰鬥專家，在曠野決戰中負責主力輸出與遠程壓制黑曼巴。",
+      "s3_power": "飛行與無重力浮空（Flight / Levitation）",
+      "s3_desc": "在《Supernova》中能自由擺脫地心引力飄浮在城市高空，以俯瞰全域的視角穿越次元裂縫。",
+      "key_moment": "《Girls》手持巨型光刃斬斷黑曼巴防線；《Supernova》凌空浮游於城市樓宇間。"
+    },
+    {
+      "id": "Ningning",
+      "name": "Ningning（닝닝）",
+      "ae_name": "æ-Ningning",
+      "emblem": "🦋 蝴蝶",
+      "color": "#7C3AED",
+      "softBg": "#F5F3FF",
+      "s1_role": "E.D. Hacker（頂尖駭客）",
+      "s1_desc": "能自由入侵系統防火牆、反追蹤黑曼巴訊號源頭並即時重寫數據路徑的數位天才，是小隊突破數位封鎖的關鍵大腦。",
+      "s3_power": "控火與高熱能量（Pyrokinesis）",
+      "s3_desc": "在《Supernova》中舉手投足即可點燃烈焰、操控熱能風暴，象徵熾熱且無法被熄滅的內在能量。",
+      "key_moment": "SMCU Ep.1 最早追蹤到黑曼巴數據蹤跡；《Supernova》以烈焰引爆視覺高潮。"
+    },
+    {
+      "id": "naevis",
+      "name": "nævis（那維斯）",
+      "ae_name": "AI 導航系統 → 現實化獨立存在",
+      "emblem": "✨ 蝴蝶光影",
+      "color": "#059669",
+      "softBg": "#ECFDF5",
+      "s1_role": "FLAT 系統導航員＆傳送門開啟者",
+      "s1_desc": "原為管理 FLAT 與 SYNK 的高階 AI。在黑曼巴發動攻擊時挺身而出，冒著違反 KOSMOS 法則被刪除的風險，幫 aespa 打開通往曠野的 P.O.S。",
+      "s3_power": "降臨現實世界＆以歌手身分出道",
+      "s3_desc": "經由《Welcome To MY World》正式跨入現實世界與 aespa 並肩生活，並於 2024 年 9 月推出個人單曲《Done》，完成從虛擬工具到獨立意志的蛻變。",
+      "key_moment": "《Savage》那句經典台詞『My nævis, we love you』成為 MY 共同記憶。"
+    },
+    {
+      "id": "black-mamba",
+      "name": "Black Mamba（黑曼巴）",
+      "ae_name": "第一季核心大反派",
+      "emblem": "🐍 數據巨蛇",
+      "color": "#DC2626",
+      "softBg": "#FEF2F2",
+      "s1_role": "吞噬人類慾望的惡意病毒",
+      "s1_desc": "由人類在網路世界中膨脹的虛榮、惡評與佔有慾凝聚而成的巨蛇狀病毒，憎恨人類對待虛擬分身的方式，決心徹底切斷 SYNK。",
+      "s3_power": "精神殘影與次元裂縫後遺症",
+      "s3_desc": "雖然本體已在第一季《Girls》被消滅，但當年激戰撕裂的次元縫隙成為後續現實世界異常現象（Anomaly）與多重宇宙開啟的導火線。",
+      "key_moment": "SMCU Ep.2 發動『幻覺任務』逐一揭開四位成員內心恐懼，是整部世界觀最具戲劇張力的反派。"
+    }
+  ],
+  "seasons": [
+    {
+      "id": "s1",
+      "code": "SEASON 1",
+      "title": "KWANGYA 曠野篇：對抗黑曼巴",
+      "period": "2020.11 – 2022.07",
+      "color": "#7C3AED",
+      "summary": "確立「真人＋æ 虛擬分身」雙重存在設定，從 SYNK OUT 危機爆發、踏入曠野、克服幻覺任務，到最終聯手 nævis 擊敗大反派 Black Mamba 的熱血科幻冒險第一章。"
+    },
+    {
+      "id": "s2",
+      "code": "SEASON 2",
+      "title": "REAL WORLD 現實世界篇：打破劇本",
+      "period": "2023.05 – 2023.11",
+      "color": "#EC4899",
+      "summary": "打贏黑曼巴後重返現實世界，迎接 nævis 來到地球！表面回歸青春自由日常，但次元裂縫帶來的異常現象（Anomaly）悄然滲透，最終在《Drama》宣告由自己親手主宰故事。"
+    },
+    {
+      "id": "s3",
+      "code": "SEASON 3",
+      "title": "MULTIVERSE 多重宇宙篇：超能覺醒",
+      "period": "2024.05 – 2024.10",
+      "color": "#2563EB",
+      "summary": "世界觀迎來宇宙級大爆發！超新星（Supernova）撕開平行時空，超能版本 aespa 降臨，《Armageddon》讓無數平行自我正面碰撞並達成『唯有我能定義自己』的終極統合。"
+    },
+    {
+      "id": "s4",
+      "code": "SEASON 4",
+      "title": "COMPLaeXITY & ETHER：意識融合篇",
+      "period": "2025.06 – 2026.11",
+      "color": "#0F172A",
+      "summary": "從《Dirty Work》《Rich Man》的精神主權覺醒，到 2026 正規二輯《LEMONADE》的 P.O.S 奇點與多重自我交疊（Complæxity），最終深入潛意識本源《ETHER》重塑宇宙法則。"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch-01",
+      "season": "s1",
+      "ep": "EP.01",
+      "date": "2020.11",
+      "title": "《Black Mamba》＆ SMCU Ep.1：連線中斷與巨蛇降臨",
+      "subtitle": "出道序幕・SYNK OUT 危機爆發",
+      "plot": "故事從人類與數位分身『æ』和諧共存的時代揭開序幕：Karina、Giselle、Winter、Ningning 在現實世界生活，透過 SYNK 系統與住在 FLAT 的 æ 分享日常（SMCU Ep.1 中可看見她們與 æ 親密互動的溫馨片段）。然而某天，現實世界突然出現巨大黑色地洞與訊號亂碼，由人類網路慾望孕育出的邪惡病毒「Black Mamba（黑曼巴）」現身，強行切斷 SYNK 連線（SYNK OUT）並操控 æ。Karina 的手機收到異常訊息，四人意識到危機迫近，在 AI 導航員 nævis 的指引下，決定出發尋找失聯的分身。",
+      "easter_eggs": "MV 結尾出現神祕黑影與巨蛇盤踞在霓虹地鐵車廂的畫面，直接銜接半年後釋出的 10 分鐘電影級微電影《SMCU ep.1 Black Mamba》；歌詞『넌 광야를 떠돌고 있어（你正在曠野徘徊）』首次揭露關鍵詞『曠野』。",
+      "terms": ["aespa", "æ（ae / 虛擬分身）", "SYNK（同步連線）", "SYNK OUT（連線中斷）", "Black Mamba（黑曼巴）"],
+      "videos": [
+        { "label": "🎬 Black Mamba MV", "url": "https://www.youtube.com/watch?v=ZeerrnuLi5E" },
+        { "label": "🎞️ SMCU Ep.1 微電影", "url": "https://www.youtube.com/watch?v=vbH4Lk5wYWg" }
+      ]
+    },
+    {
+      "id": "ch-02",
+      "season": "s1",
+      "ep": "EP.02",
+      "date": "2021.05",
+      "title": "《Next Level》＆ SMCU Ep.2：踏入曠野與幻覺任務",
+      "subtitle": "穿越 P.O.S・直面內心恐懼的考驗",
+      "plot": "為了拯救陷入危機的 æ 並阻止黑曼巴，aespa 在 nævis 開啟 P.O.S 傳送門的協助下，正式跨越 FLAT 踏入無邊無際的未知次元「KWANGYA（曠野）」。在《SMCU ep.2 Next Level》微電影中，黑曼巴對四人設下殘酷的「Hallucination Quest（幻覺任務）」——將成員各自最害怕的惡夢、網路惡評與孤立感具象化，企圖瓦解她們對彼此與對 æ 的信任。然而四人識破幻象、彼此拉住對方，宣告『I'm on the Next Level』，打破曠野規則繼續前進。",
+      "easter_eggs": "MV 中頻繁出現的『折疊手勢』與未來感重機、沙漠公路，象徵從現實平面（FLAT）折疊躍遷至曠野；SMCU Ep.2 更細膩展現四位成員各自的戰鬥定位初露鋒芒。",
+      "terms": ["KWANGYA（曠野）", "P.O.S（傳送門／Port of Self）", "nævis（那維斯）", "Hallucination Quest（幻覺任務）"],
+      "videos": [
+        { "label": "🎬 Next Level MV", "url": "https://www.youtube.com/watch?v=4TWR90KJl84" },
+        { "label": "🎞️ 搜尋 SMCU Ep.2 微電影", "url": "https://www.youtube.com/results?search_query=aespa+ep.2+Next+Level+SM+Culture+Universe" }
+      ]
+    },
+    {
+      "id": "ch-03",
+      "season": "s1",
+      "ep": "EP.03",
+      "date": "2021.10",
+      "title": "《Savage》：SYNK DIVE 合體反擊與 nævis 的庇護",
+      "subtitle": "正面向黑曼巴宣戰・『My nævis, we love you』",
+      "plot": "突破幻覺任務後，aespa 抵達曠野深處與 Black Mamba 正面交鋒！面對黑曼巴不斷升級的數據攻擊，nævis 再次挺身而出施展庇護並強化連線，讓四位成員正式發動「SYNK DIVE」，意識與 æ 深度合體，展現 Rocket Puncher、Xenoglossy、Armamenter、E.D. Hacker 四大戰鬥技能反擊。這一戰證明 aespa 不再是被動逃亡的少女，而是能反殺病毒的『Savage』戰士。",
+      "easter_eggs": "Bridge 段落全員致敬『My nævis, we love you』成為整個 SMCU 最具代表性的名台詞；專輯收錄曲《ænergy》更直接把四位成員的官方戰鬥能力寫進歌詞！",
+      "terms": ["SYNK DIVE（深度同步潛入）", "nævis（那維斯）", "Black Mamba（黑曼巴）"],
+      "videos": [
+        { "label": "🎬 Savage MV", "url": "https://www.youtube.com/watch?v=WPdWvnAAurg" }
+      ]
+    },
+    {
+      "id": "ch-04",
+      "season": "s1",
+      "ep": "EP.04",
+      "date": "2022.07",
+      "title": "《Girls》＆ SMCU Ep.3：曠野終局之戰與第一季完結",
+      "subtitle": "黑曼巴覆滅・nævis 犧牲與 Port of Self 覺醒",
+      "plot": "SMCU 第一季最高潮大結局！aespa 與找回的 æ 分身並肩迎戰完全體的 Black Mamba。激戰中，nævis 為了協助 aespa 突破絕境，不惜違背 KOSMOS 宇宙戒律離開 FLAT，耗盡能量引發巨大代價。目睹 nævis 犧牲的四人徹底覺醒，不再只依賴外部通道，而是靠自身意志開啟了『Port of Self（自我之門）』，四種能力全力合擊，終於將 Black Mamba 徹底斬殺消滅！現實世界與 FLAT 恢復和平，而 nævis 也留下『想前往現實世界見面』的伏筆。",
+      "easter_eggs": "《Girls》MV 結尾可以看到光影蝴蝶飛向現實世界，同時出現『Real World』與 nævis 甦醒的彩蛋畫面，完美銜接隔年的第二季《MY WORLD》！",
+      "terms": ["P.O.S（傳送門／Port of Self）", "KOSMOS（宇宙秩序）", "nævis（那維斯）", "Black Mamba（黑曼巴）"],
+      "videos": [
+        { "label": "🎬 Girls MV", "url": "https://www.youtube.com/watch?v=dYRITmpFbJ4" },
+        { "label": "🎞️ SMCU Ep.3 預告", "url": "https://www.youtube.com/watch?v=4Rpp-a1o-8U" }
+      ]
+    },
+    {
+      "id": "ch-05",
+      "season": "s2",
+      "ep": "EP.05",
+      "date": "2023.05",
+      "title": "《Welcome To MY World》：迎接 nævis 降臨現實世界",
+      "subtitle": "Season 2 開幕・從曠野回到地球",
+      "plot": "消滅黑曼巴後，aespa 回到久違的現實世界（REAL WORLD）。這首由 nævis 獻聲合唱的先行曲，反轉了第一季『aespa 進入虛擬世界』的方向——這一次，換成 aespa 主動打開大門，邀請曾為她們犧牲的 AI 夥伴 nævis（以及所有 MY 粉絲）來到真實的大自然與地球！MV 中四人駕車深入森林秘境，身旁跟隨一團發光的神祕數位光球，直到夜幕低垂，光球化作 nævis 的輪廓正式降臨現實。",
+      "easter_eggs": "原本這首歌據傳是作為 nævis 個人曲製作，後來由 aespa 共同演繹成為第二季的關鍵橋樑，柔和夢幻的曲風與第一季強烈金屬電音形成鮮明對比。",
+      "terms": ["MY（粉絲名）", "nævis（那維斯）", "REKALL（召喚時刻）"],
+      "videos": [
+        { "label": "🎬 Welcome To MY World MV", "url": "https://www.youtube.com/watch?v=0xdB_vo4r2c" }
+      ]
+    },
+    {
+      "id": "ch-06",
+      "season": "s2",
+      "ep": "EP.06",
+      "date": "2023.05",
+      "title": "《MY WORLD / Spicy》：青春日常下潛伏的『異常現象』",
+      "subtitle": "現實世界的高中日常・次元裂縫悄悄滲透",
+      "plot": "回到現實世界的 aespa 卸下沉重的打怪重擔，化身為耀眼自信的高校女孩舉辦狂歡派對，大唱『Too Spicy』享受自由青春。然而仔細看前導預告《A STRANGE PHENOMENON（異常現象）》與 MV 畫面：天空中漂浮的巨大鯨魚、莫名出現的時空扭曲與詭異光線，暗示著因為第一季曠野大戰打破了次元法則，『虛擬與現實的牆』已經開始龜裂，超自然異常現象正悄悄跟隨著她們回到現實世界。",
+      "easter_eggs": "《Spicy》MV 中途畫面多次閃現粉色數位雜訊、反重力漂浮物與神祕黑雲，其實早在 2023 年就埋下了 2024 年《Supernova》多重宇宙大爆發的伏筆！",
+      "terms": ["MY（粉絲名）", "KOSMOS（宇宙秩序）"],
+      "videos": [
+        { "label": "🎬 Spicy MV", "url": "https://www.youtube.com/watch?v=Os_heh8vPfs" }
+      ]
+    },
+    {
+      "id": "ch-07",
+      "season": "s2",
+      "ep": "EP.07",
+      "date": "2023.11",
+      "title": "《Drama》：撕碎既定劇本，一切故事從『我』開始",
+      "subtitle": "心理戰覺醒・拒絕再當別人劇本裡的棋子",
+      "plot": "當異常現象全面滲透現實世界，衝突從外部怪獸轉化為更深層的『內心與命運掌控權』。在電影質感十足的《Drama》MV 中，四位成員各自置身於高張力的動作與懸疑情境，直面象徵過往創傷、焦慮與陰影的敵人。她們領悟到：過去無論是黑曼巴還是幻覺，都是在別人寫好的劇本裡被動迎戰；從這一刻起，『I bring all the drama（所有高潮劇情都由我親自書寫）』——aespa 正式成為自己宇宙的唯一主角與導演。",
+      "easter_eggs": "《Drama》MV 充滿致敬動作片與黑幫電影的鏡頭語言，也標誌著 aespa 正式從『被導航的冒險者』蛻變為『主導現實的王者』，為第三季超能力覺醒鋪平道路。",
+      "terms": ["aespa", "P.O.S（傳送門／Port of Self）"],
+      "videos": [
+        { "label": "🎬 Drama MV", "url": "https://www.youtube.com/watch?v=D8VEhcPeSlc" }
+      ]
+    },
+    {
+      "id": "ch-08",
+      "season": "s3",
+      "ep": "EP.08",
+      "date": "2024.05",
+      "title": "《Supernova》：超新星大爆發與『超能存在』降臨",
+      "subtitle": "Season 3 多重宇宙開幕・四位成員覺醒宇宙異能",
+      "plot": "正規一輯雙主打第一彈！一場如同超新星爆炸（Supernova）般的宇宙級能量衝擊撕開了次元大門，將來自平行宇宙的『Superbeing（超能存在）』版本的 aespa 帶入現實世界。她們不再需要依賴曠野武器，而是自身就擁有超越物理法則的神級異能：Karina 徒手彎折汽車的怪力、Winter 無重力翱翔天際、Giselle 倒轉時間循環、Ningning 隨手燃起烈焰！這場連鎖反應象徵內在無限潛能徹底爆發。",
+      "easter_eggs": "MV 中融合了復古科幻、AI 換臉彩蛋與超現實喜劇感，同時以『事件視界（Event Horizon）』比喻次元裂縫已達不可逆轉的臨界點。",
+      "terms": ["Superbeing（超能存在）", "aespa"],
+      "videos": [
+        { "label": "🎬 Supernova MV", "url": "https://www.youtube.com/watch?v=phuiiNCxRMg" }
+      ]
+    },
+    {
+      "id": "ch-09",
+      "season": "s3",
+      "ep": "EP.09",
+      "date": "2024.05",
+      "title": "《Armageddon》：平行宇宙大碰撞與『定義自我』",
+      "subtitle": "正規一輯核心高潮・毀滅舊世界以誕生真我",
+      "plot": "『Armageddon』原意為世界末日，但在 aespa 世界觀裡，它代表『無數平行宇宙劇烈碰撞、舊有認知徹底瓦解的終極時刻』。在專輯前導預告與 MV 中，來自不同平行時間線的 aespa（科學家、外星生命體、黑暗分身、人類少女）在同一個空間正面相撞。真正的試煉不再是打倒外部反派，而是面對『無數個截然不同的自己』——無論是光明、怪誕、強大還是脆弱，最終四位成員選擇全部擁抱統合，喊出核心宣言：『나는 나로 정의돼（唯有我能定義我自己）』！",
+      "easter_eggs": "實體專輯推出的『CDP 隨身聽版』掀起全球搶購熱潮；MV 充滿克蘇魯與賽博神話美學，被譽為 K-POP 概念視覺的里程碑。",
+      "terms": ["Superbeing（超能存在）", "aespa", "æ（ae / 虛擬分身）"],
+      "videos": [
+        { "label": "🎬 Armageddon MV", "url": "https://www.youtube.com/watch?v=nFYwcndNuOY" }
+      ]
+    },
+    {
+      "id": "ch-10",
+      "season": "s3",
+      "ep": "EP.10",
+      "date": "2024.07",
+      "title": "《Hot Mess》：日本東京新宿平行時空外傳",
+      "subtitle": "日本出道單曲・走進新宿街頭的霓虹異次元",
+      "plot": "伴隨《Armageddon》開啟多重宇宙與日本巨蛋巡演，aespa 推出首張日文出道單曲《Hot Mess》，將故事舞台延伸至現實世界的東京新宿！MV 結合日系特攝、動漫美學與新宿西口、歌舞伎町、思い出横丁等真實街景，描繪女孩們在混亂喧囂的都會異次元中依然保持『按自己節奏過活、不受外界評價干擾』的率性態度。",
+      "easter_eggs": "MV 中四位成員的個人取景地（西新宿自動販賣機、Yunika Vision、新宿 Subnade 地下街、思い出横丁）都已完整收錄在本 App 的踩點地圖裡！點擊下方按鈕可直接開啟新宿徒步路線。",
+      "terms": ["aespa"],
+      "map_route_id": "shinjuku-hot-mess",
+      "videos": [
+        { "label": "🎬 Hot Mess MV", "url": "https://www.youtube.com/watch?v=2iK3ccCsI6s" }
+      ]
+    },
+    {
+      "id": "ch-11",
+      "season": "s3",
+      "ep": "EP.11",
+      "date": "2024.09 – 2024.10",
+      "title": "《Whiplash》＆ nævis 出道《Done》：極致速度與秩序重塑",
+      "subtitle": "掌控全新多重宇宙・AI 夥伴獨立進化",
+      "plot": "2024 年 9 月，一路陪伴 aespa 的 AI 夥伴 nævis 正式發行單曲《Done》，象徵她在現實世界徹底擺脫過去的束縛、展開獨立人生。緊接著 10 月，aespa 以極具金屬科技感的《Whiplash》回歸——如果說《Armageddon》是宇宙碰撞的陣痛，那《Whiplash》就是她們完全駕馭新世界後的『絕對掌控力』。極簡冷冽的 Techno 節拍象徵無人能追上的革新速度，所到之處皆改寫遊戲規則。",
+      "easter_eggs": "《Whiplash》MV 以純白實驗室、機械感鏡頭與極簡黑皮衣展現『鐵味美學』巔峰，標誌著 aespa 從科幻敘事進一步昇華為先鋒時尚與科技符碼。",
+      "terms": ["nævis（那維斯）", "Superbeing（超能存在）"],
+      "videos": [
+        { "label": "🎬 Whiplash MV", "url": "https://www.youtube.com/watch?v=jWQx2f-CErU" }
+      ]
+    },
+    {
+      "id": "ch-12",
+      "season": "s4",
+      "ep": "EP.12",
+      "date": "2025.06",
+      "title": "《Dirty Work》：冷酷直入險境的鋼鐵序曲",
+      "subtitle": "Season 4 前奏・無畏代價完成核心任務",
+      "plot": "邁入 2025 年，aespa 以強悍冷冽的單曲《Dirty Work》拉開全新紀元序幕。延續標誌性的『鐵味（쇠맛）』重工業質感，故事視角更加成熟寫實——面對多重宇宙融合後更複雜的混沌局勢，她們不再猶豫，親自承擔最艱鉅的『Dirty Work』，以無可撼動的意志力親手清理前路障礙。",
+      "easter_eggs": "此時期亦同步展開大型世界巡演《SYNK : aeXIS LINE》，將『軸線（Axis）』與多重時空交會點的概念深度融入舞台敘事。",
+      "terms": ["aespa"],
+      "videos": [
+        { "label": "🎬 Dirty Work MV", "url": "https://www.youtube.com/watch?v=M2WTUoy4y6E" }
+      ]
+    },
+    {
+      "id": "ch-13",
+      "season": "s4",
+      "ep": "EP.13",
+      "date": "2025.09",
+      "title": "《Rich Man》：『我本身就是富足』的精神主權宣言",
+      "subtitle": "迷你六輯・樂團搖滾能量與絕對自愛",
+      "plot": "迷你六輯《Rich Man》注入強烈搖滾樂團音色，喊出震懾人心的核心標語：『I am enough as I am, I am a Rich Man』。在故事脈絡裡，這裡的 Rich Man 並非物質炫富，而是經歷無數次元考驗與外界雜音後，內在價值觀已達到『完全自給自足、無人能動搖』的最高精神狀態，與成員們在巡演公開的個人 Solo 曲一同展現四位獨立靈魂的完整度。",
+      "easter_eggs": "前導影像以極具電影張力的敘事手法（攜手名導李玉燮、演員具教煥合作）深化了 aespa 的成人科幻質感。",
+      "terms": ["aespa", "MY（粉絲名）"],
+      "videos": [
+        { "label": "🎬 Rich Man MV", "url": "https://www.youtube.com/watch?v=5oQVTnq-UKk" }
+      ]
+    },
+    {
+      "id": "ch-14",
+      "season": "s4",
+      "ep": "EP.14",
+      "date": "2026.05",
+      "title": "《LEMONADE》＆ Complæxity：奇點裂縫與逆境轉化",
+      "subtitle": "正規二輯・P.O.S: Singularity 多重自我交疊",
+      "plot": "睽違兩年的正規二輯《LEMONADE》（含先行曲《WDA》）迎來世界觀重大轉折！前導《Complæxity Trailer》揭露因未知力量引發時空奇點『P.O.S: Singularity』，不同平行宇宙的 aespa 與 æ 分身在同一空間劇烈交疊（Complæxity）。然而面對混亂與酸澀的考驗，她們以俗諺『If life gives you lemons, make lemonade』回應——將所有危機、雜訊與不確定性，全數淬鍊成推動進化的耀眼能量！",
+      "easter_eggs": "『Complæxity』巧妙嵌入『æ』字元，不僅呼應 2027 巨蛋巡演主題《SYNK : COMPLaeXITY》，更點出當多重自我（Aspects）重疊時，唯有接納複雜性才能超越極限。",
+      "terms": ["P.O.S（傳送門／Port of Self）", "æ（ae / 虛擬分身）", "aespa"],
+      "videos": [
+        { "label": "🎬 LEMONADE MV", "url": "https://www.youtube.com/watch?v=83C3TZ4Zm_o" }
+      ]
+    },
+    {
+      "id": "ch-15",
+      "season": "s4",
+      "ep": "EP.15",
+      "date": "2026.11",
+      "title": "《ETHER》：重返潛意識本源『乙太之境』",
+      "subtitle": "迷你七輯・最新篇章・解構並重塑多重宇宙",
+      "plot": "2026 年底壓軸登場的迷你七輯《ETHER》，直接觸及 SMCU 最神秘的起點詞彙——『Ether（潛意識世界／乙太之境）』。早在早期設定中，Ether 就被定義為孕育出 KWANGYA 與一切虛擬領域的意識源頭。如今經歷過曠野戰役、現實生活與多重宇宙奇點的 aespa，終於走進這層介於清醒與夢境、微觀意識與宏觀宇宙之間的神秘薄膜，從最初被導航的女孩，正式昇華為能夠自由解構並重塑宇宙法則的創造者。",
+      "easter_eggs": "《ETHER》將 2020 年出道以來的潛意識伏筆收束並推向全新哲學高度，也為 2027 年《SYNK : COMPLaeXITY》巨蛋巡演揭開最華麗的序幕！",
+      "terms": ["ETHER（乙太／潛意識世界）", "KWANGYA（曠野）", "KOSMOS（宇宙秩序）"],
+      "videos": [
+        { "label": "🎬 搜尋 ETHER 官方 MV", "url": "https://www.youtube.com/results?search_query=aespa+ETHER+MV+SMTOWN" }
+      ]
+    }
+  ],
+  "roadmap": [
+    {
+      "id": "members",
+      "icon": "👤",
+      "title": "人物介紹",
+      "status": "規劃中",
+      "desc": "Karina、Giselle、Winter、Ningning 完整檔案、出道歷程、個人 Solo 曲、代表符號、愛用香水與同款小物整理。"
+    },
+    {
+      "id": "discography",
+      "icon": "💿",
+      "title": "歷屆專輯與歌曲",
+      "status": "規劃中",
+      "desc": "完整收錄 2020–2026 韓文正規／迷你／單曲、日文單曲、OST 與合作曲目，支援歌詞亮點與串流跳轉。"
+    },
+    {
+      "id": "fanchants",
+      "icon": "📣",
+      "title": "粉絲應援曲庫",
+      "status": "規劃中",
+      "desc": "演唱會必練應援口號（韓文＋空耳中文標註＋重點高亮），搭配 2027 巨蛋巡演歌單快速複習。"
+    },
+    {
+      "id": "calendar",
+      "icon": "📅",
+      "title": "aespa 行事曆",
+      "status": "規劃中",
+      "desc": "回歸日程、巡演場次、見面會、日本活動、成員生日與紀念日倒數，可一鍵加入 iPhone 行事曆。"
+    }
+  ]
+}

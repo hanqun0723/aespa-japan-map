@@ -1829,6 +1829,11 @@
       showToast("已還原為雲端最新 places.json");
     });
 
+    // App Main Tab Navigation (Map / Storyline / Hub)
+    document.querySelectorAll("[data-app-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.appTab));
+    });
+
     // Register Service Worker for PWA Add-to-Home-Screen & auto-refresh when new version activates
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
       let refreshing = false;
@@ -1849,13 +1854,73 @@
     }
   }
 
+  function switchTab(tabId) {
+    const valid = ["map", "story", "hub"].includes(tabId) ? tabId : "map";
+    document.getElementById("mapTabView")?.classList.toggle("hidden", valid !== "map");
+    document.getElementById("mapTabView")?.classList.toggle("active", valid === "map");
+    document.getElementById("storylineView")?.classList.toggle("hidden", valid !== "story");
+    document.getElementById("storylineView")?.classList.toggle("active", valid === "story");
+    document.getElementById("hubView")?.classList.toggle("hidden", valid !== "hub");
+    document.getElementById("hubView")?.classList.toggle("active", valid === "hub");
+
+    document.querySelectorAll("[data-app-tab]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.appTab === valid);
+    });
+
+    if (valid === "map") {
+      setTimeout(() => map?.invalidateSize(), 60);
+      if (location.hash === "#story" || location.hash === "#hub") {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    } else if (valid === "story") {
+      window.AespaStoryline?.init?.();
+      history.replaceState(null, "", "#story");
+    } else if (valid === "hub") {
+      window.AespaStoryline?.init?.();
+      window.AespaStoryline?.refreshHub?.();
+      history.replaceState(null, "", "#hub");
+    }
+  }
+
+  function openMapRoute(routeId) {
+    const rt = CURATED_ROUTES.find((r) => r.id === routeId);
+    if (!rt) return;
+    switchTab("map");
+    state.region = rt.region;
+    state.member = "ALL";
+    state.category = "ALL";
+    state.activeRoute = routeId;
+    closeDetailCard();
+    setTimeout(() => {
+      map?.invalidateSize();
+      renderAll(true);
+      showToast(`已切換至地圖：${rt.label}`);
+    }, 80);
+  }
+
+  window.AespaApp = {
+    switchTab,
+    openMapRoute,
+    getPlacesCount: () => state.places.length,
+  };
+
   // ==================== BOOT ====================
   document.addEventListener("DOMContentLoaded", () => {
     initMap();
     bindEvents();
-    loadInitialData().catch((err) => {
-      console.error(err);
-      showToast(`載入 places.json 失敗：${err.message}`, 4500);
-    });
+    loadInitialData()
+      .then(() => {
+        window.AespaStoryline?.refreshHub?.();
+      })
+      .catch((err) => {
+        console.error(err);
+        showToast(`載入 places.json 失敗：${err.message}`, 4500);
+      });
+
+    if (location.hash === "#story") {
+      switchTab("story");
+    } else if (location.hash === "#hub") {
+      switchTab("hub");
+    }
   });
 })();
